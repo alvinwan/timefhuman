@@ -214,3 +214,17 @@ def test_timedelta_range_does_not_assume_date(now):
         now + datetime.timedelta(days=4),
         now + datetime.timedelta(hours=10),
     )
+
+
+def test_relative_range_uses_timezone_and_reference_date(now):
+    assert timefhuman("tomorrow 5pm -1 day utc", tfhConfig(now=now)) == [(
+        localized_datetime("UTC", 2018, 8, 5, 17, 0),
+        localized_datetime("UTC", 2018, 8, 5, 14, 0),
+    )]
+
+
+def test_relative_start_uses_range_timezone(now):
+    assert timefhuman("1 hour to 6pm utc", tfhConfig(now=now)) == [(
+        localized_datetime("UTC", 2018, 8, 4, 15, 0),
+        localized_datetime("UTC", 2018, 8, 4, 18, 0),
+    )]

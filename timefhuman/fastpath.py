@@ -134,7 +134,8 @@ def _parse_renderer_absolute_cached(text: str):
 def _is_absolute_cacheable_text(text: str):
     lower = text.lower()
     if any(unit in lower for unit in (" day", " days", " week", " weeks", " month", " months", " year", " years", " hour", " hours", " minute", " minutes", " second", " seconds")):
-        return True
+        # A duration can share a range with a date relative to the reference day.
+        return _DATE_ONLY_WORD_PATTERN.search(text) is None
     if _COMPACT_MONTH_YEAR_PATTERN.fullmatch(text):
         return True
     if _EXPLICIT_YEAR_PATTERN.search(text):

@@ -76,6 +76,11 @@ class tfhRange(tfhCollection):
         if config.infer_datetimes:
             _start, _end = self.items
             start, end = _start.to_object(config), _end.to_object(config)
+            # A duration is relative to config.now, which may have no timezone.
+            if isinstance(_start, tfhTimedelta) and self.tz:
+                start = _reference_now(start, self.tz)
+            if isinstance(_end, tfhTimedelta) and self.tz:
+                end = _reference_now(end, self.tz)
             if start > end and isinstance(_end, tfhDatetime) and _end.time and not _end.date:
                 end += timedelta(days=1)
             return (start, end)
